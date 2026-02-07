@@ -23,6 +23,31 @@ JsonPath is available at the Central Maven Repository. Maven users add this to y
 </dependency>
 ```
 
+Fork Usage (Jackson 3 Snapshot)
+-------------------------------
+
+This fork is aligned with Jackson 3 (`tools.jackson.*`) and is meant to be used as a local snapshot until an official
+release exists. Install it locally and depend on `3.0.0-SNAPSHOT`.
+
+```bash
+mvn -q -DskipTests install
+```
+
+```xml
+<dependency>
+    <groupId>com.jayway.jsonpath</groupId>
+    <artifactId>json-path</artifactId>
+    <version>3.0.0-SNAPSHOT</version>
+</dependency>
+
+<!-- Jackson 3 still uses com.fasterxml.jackson.annotation.* -->
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-annotations</artifactId>
+    <version>2.20</version>
+</dependency>
+```
+
 If you need help ask questions at [Stack Overflow](http://stackoverflow.com/questions/tagged/jsonpath). Tag the
 question 'jsonpath' and 'java'.
 
