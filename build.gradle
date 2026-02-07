@@ -16,8 +16,8 @@ ext {
             slf4jApi        : 'org.slf4j:slf4j-api:2.0.17',
             gson            : 'com.google.code.gson:gson:2.13.2',
             hamcrest        : 'org.hamcrest:hamcrest:3.0',
-            jacksonDatabind : 'com.fasterxml.jackson.core:jackson-databind:2.20.1',
             jacksonDatabind3: 'tools.jackson.core:jackson-databind:3.0.3',
+            jacksonAnnotations: 'com.fasterxml.jackson.core:jackson-annotations:2.20',
             jettison        : 'org.codehaus.jettison:jettison:1.5.4',
             jsonOrg         : 'org.json:json:20250517',
             tapestryJson    : 'org.apache.tapestry:tapestry-json:5.9.0',
@@ -34,8 +34,8 @@ ext {
                     'org.slf4j:slf4j-simple:2.0.17',
                     'com.google.code.gson:gson:2.13.2',
                     'org.hamcrest:hamcrest:3.0',
-                    'com.fasterxml.jackson.core:jackson-databind:2.20.1',
                     'tools.jackson.core:jackson-databind:3.0.3',
+                    'com.fasterxml.jackson.core:jackson-annotations:2.20',
                     'org.codehaus.jettison:jettison:1.5.4',
                     'org.json:json:20250517',
                     'org.apache.tapestry:tapestry-json:5.9.0',
@@ -151,4 +151,3 @@ subprojects {
 wrapper {
     gradleVersion = '8.5'
 }
-

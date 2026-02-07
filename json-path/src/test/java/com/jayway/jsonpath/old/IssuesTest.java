@@ -1,6 +1,5 @@
 package com.jayway.jsonpath.old;
 
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.gson.JsonObject;
 import com.jayway.jsonpath.*;
 import com.jayway.jsonpath.internal.Utils;
@@ -33,6 +32,7 @@ import static org.assertj.core.api.Assertions.failBecauseExceptionWasNotThrown;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.*;
+import tools.jackson.databind.node.ObjectNode;
 
 public class IssuesTest extends BaseTest {
 

@@ -1,11 +1,5 @@
 package com.jayway.jsonpath.spi.json;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.node.TextNode;
 import com.jayway.jsonpath.InvalidJsonException;
 import com.jayway.jsonpath.JsonPathException;
 import java.io.IOException;
@@ -18,6 +12,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.StringNode;
 
 
 public class JacksonJsonNodeJsonProvider extends AbstractJsonProvider {
@@ -50,7 +51,7 @@ public class JacksonJsonNodeJsonProvider extends AbstractJsonProvider {
     public Object parse(String json) throws InvalidJsonException {
         try {
             return objectMapper.readTree(json);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             throw new InvalidJsonException(e, json);
         }
     }
@@ -60,7 +61,7 @@ public class JacksonJsonNodeJsonProvider extends AbstractJsonProvider {
         throws InvalidJsonException {
         try {
             return objectMapper.readTree(json);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             throw new InvalidJsonException(e, new String(json, StandardCharsets.UTF_8));
         }
     }
@@ -104,8 +105,8 @@ public class JacksonJsonNodeJsonProvider extends AbstractJsonProvider {
 
         if (e.isValueNode()) {
 
-            if (e.isTextual()) {
-                return e.asText();
+            if (e.isString()) {
+                return e.asString();
             } else if (e.isBoolean()) {
                 return e.asBoolean();
             } else if (e.isInt()) {
@@ -201,13 +202,7 @@ public class JacksonJsonNodeJsonProvider extends AbstractJsonProvider {
 
     @Override
     public Collection<String> getPropertyKeys(Object obj) {
-        List<String> keys = new ArrayList<String>();
-
-        Iterator<String> iter = toJsonObject(obj).fieldNames();
-        while (iter.hasNext()){
-            keys.add(iter.next());
-        }
-        return keys;
+        return toJsonObject(obj).propertyNames();
     }
 
     @Override
@@ -217,8 +212,8 @@ public class JacksonJsonNodeJsonProvider extends AbstractJsonProvider {
         } else if (isMap(obj)) {
             return toJsonObject(obj).size();
         } else {
-            if (obj instanceof TextNode) {
-                TextNode element = (TextNode) obj;
+            if (obj instanceof StringNode) {
+                StringNode element = (StringNode) obj;
                 return element.size();
             }
         }

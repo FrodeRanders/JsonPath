@@ -466,7 +466,7 @@ Configuration.setDefaults(new Configuration.Defaults() {
 });
 ```
 
-Note that the JacksonJsonProvider requires `com.fasterxml.jackson.core:jackson-databind:2.20.1`, the Jackson3JsonProvider requires `tools.jackson.core:jackson-databind:3.0.3` and the GsonJsonProvider
+Note that the JacksonJsonProvider requires `tools.jackson.core:jackson-databind:3.0.3`, the Jackson3JsonProvider requires `tools.jackson.core:jackson-databind:3.0.3`, and Jackson 3 still uses `com.fasterxml.jackson.core:jackson-annotations:2.20` for `com.fasterxml.jackson.annotation.*` types.
 requires `com.google.code.gson:gson:2.3.1` on your classpath.
 
 Both of Jakarta EE 9 [JSON-P (JSR-342)](https://javaee.github.io/jsonp/) and [JSON-B (JSR-367)](http://json-b.net/)

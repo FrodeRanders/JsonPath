@@ -1,12 +1,12 @@
 package com.jayway.jsonpath;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.TextNode;
 import com.jayway.jsonpath.spi.json.JacksonJsonNodeJsonProvider;
 import com.jayway.jsonpath.spi.mapper.JacksonMappingProvider;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.StringNode;
 
 import java.util.Arrays;
 import java.util.List;
@@ -93,7 +93,7 @@ public class JacksonJsonNodeJsonProviderMapperSupportTest {
                         "$.attr1",
                         objectMapper.readTree("{\"attr1\": \"val1\"}"),
                         objectMapper.readTree("\"val1\""),
-                        TextNode.class,
+                        StringNode.class,
                         objectMapper.readTree("{"
                                 + "    \"attr1\": {\"attr1\": \"val1\"},"
                                 + "    \"attr2\": \"val2\""
@@ -107,7 +107,7 @@ public class JacksonJsonNodeJsonProviderMapperSupportTest {
                         "$.attr1[*]",
                         objectMapper.readTree("{\"attr1\": \"val1\"}"),
                         objectMapper.readTree("[\"val1\", \"val2\"]"),
-                        TextNode.class,
+                        StringNode.class,
                         objectMapper.readTree("{"
                                 + "    \"attr1\": [{\"attr1\": \"val1\"}, {\"attr1\": \"val1\"}],"
                                 + "    \"attr2\": \"val2\""
@@ -125,7 +125,7 @@ public class JacksonJsonNodeJsonProviderMapperSupportTest {
                         "$.attr1.[?(@.inAttr1 == \"val1a\")].inAttr2",
                         objectMapper.readTree("{\"attr1\": \"val1\"}"),
                         objectMapper.readTree("[\"val2a\", \"val2b\"]"),
-                        TextNode.class,
+                        StringNode.class,
                         objectMapper.readTree("{"
                                 + "    \"attr1\": ["
                                 + "         {\"inAttr1\": \"val1a\", \"inAttr2\": {\"attr1\": \"val1\"}},"

@@ -1,18 +1,19 @@
 package com.jayway.jsonpath;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.jayway.jsonpath.spi.json.JacksonJsonNodeJsonProvider;
 import com.jayway.jsonpath.spi.mapper.JacksonMappingProvider;
 import com.jayway.jsonpath.spi.mapper.MappingException;
 import java.nio.charset.StandardCharsets;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -113,7 +114,8 @@ public class JacksonJsonNodeJsonProviderTest extends BaseTest {
         assertThat(objs.get(3).asDouble()).isEqualTo(22.99D);
     }
 
-    ObjectMapper objectMapperDecimal = new ObjectMapper().configure(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS, true);
+    ObjectMapper objectMapperDecimal = JsonMapper.builder()
+                                                 .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS).build();
     Configuration JACKSON_JSON_NODE_CONFIGURATION_DECIMAL = Configuration
             .builder()
             .mappingProvider(new JacksonMappingProvider())
@@ -146,7 +148,8 @@ public class JacksonJsonNodeJsonProviderTest extends BaseTest {
         assertThat(val).isEqualTo(node.decimalValue());
     }
 
-    ObjectMapper objectMapperBigInteger = new ObjectMapper().configure(DeserializationFeature.USE_BIG_INTEGER_FOR_INTS, true);
+    ObjectMapper objectMapperBigInteger = JsonMapper.builder()
+                                                    .enable(DeserializationFeature.USE_BIG_INTEGER_FOR_INTS).build();
     Configuration JACKSON_JSON_NODE_CONFIGURATION_Big_Integer = Configuration
             .builder()
             .mappingProvider(new JacksonMappingProvider())
@@ -202,8 +205,8 @@ public class JacksonJsonNodeJsonProviderTest extends BaseTest {
                 "  \"a\": \"a\",\n" +
                 "  \"b\": \"b\"\n" +
                 "}";
-        ObjectMapper om = new ObjectMapper();
-        om.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
+        ObjectMapper om = JsonMapper.builder()
+                                    .disable(SerializationFeature.FAIL_ON_EMPTY_BEANS).build();
         Configuration c = Configuration
                 .builder()
                 .mappingProvider(new JacksonMappingProvider())

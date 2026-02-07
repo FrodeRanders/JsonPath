@@ -1,11 +1,11 @@
 package com.jayway.jsonpath;
 
-import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.google.gson.JsonArray;
 import com.jayway.jsonpath.spi.json.*;
 import com.jayway.jsonpath.spi.mapper.*;
 import org.assertj.core.util.Lists;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.node.ArrayNode;
 
 import java.util.List;
 
